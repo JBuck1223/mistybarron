@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --mb-cream: #FDF8F4;
+  --mb-cream-dark: #F5EDE5;
+  --mb-white: #FFFFFF;
+  --mb-charcoal: #2D2A32;
+  --mb-charcoal-light: #4A4553;
+  --mb-muted: #8E8694;
+
+  --lavender: #9B7EC8;
+  --lavender-light: #B9A0DC;
+  --lavender-dark: #7B5EAB;
+  --lavender-soft: #EDE5F7;
+  --lavender-glow: rgba(155, 126, 200, 0.15);
+
+  --gold: #D4A843;
+  --gold-light: #E8C76A;
+  --gold-dark: #B88E2F;
+  --gold-soft: #FBF3E0;
+
+  --sage: #7BAE8E;
+  --sage-light: #9CC5AB;
+  --sage-dark: #5E9473;
+  --sage-soft: #E8F3EC;
+
+  --coral: #E8856C;
+  --coral-light: #F0A08B;
+  --coral-soft: #FDE8E2;
+
+  --background: #FDF8F4;
+  --foreground: #2D2A32;
+  --card-background: #FFFFFF;
+  --card-border: #E8E0D8;
+  --muted: #8E8694;
+  --muted-foreground: #6B6572;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-mb-cream: var(--mb-cream);
+  --color-mb-cream-dark: var(--mb-cream-dark);
+  --color-mb-white: var(--mb-white);
+  --color-mb-charcoal: var(--mb-charcoal);
+  --color-mb-charcoal-light: var(--mb-charcoal-light);
+  --color-mb-muted: var(--mb-muted);
+
+  --color-lavender: var(--lavender);
+  --color-lavender-light: var(--lavender-light);
+  --color-lavender-dark: var(--lavender-dark);
+  --color-lavender-soft: var(--lavender-soft);
+
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-soft: var(--gold-soft);
+
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-dark: var(--sage-dark);
+  --color-sage-soft: var(--sage-soft);
+
+  --color-coral: var(--coral);
+  --color-coral-light: var(--coral-light);
+  --color-coral-soft: var(--coral-soft);
+
+  --color-card: var(--card-background);
+  --color-card-border: var(--card-border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-playfair);
+  --font-mono: 'Courier New', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--mb-cream);
+  color: var(--mb-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--lavender-soft);
+  color: var(--lavender-dark);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mb-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mb-muted);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.text-gradient-lavender {
+  background: linear-gradient(135deg, var(--lavender), var(--lavender-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(135deg, var(--lavender), var(--coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
